@@ -1,19 +1,5 @@
 JavaScript es un lenguaje de programación que destaca por su versatilidad y eficacia, lo que se debe en parte a su capacidad de realizar **operaciones asincrónicas**. Al ser «**_single threaded_**» (un solo hilo), **sólo puede ejecutar una acción al mismo tiempo**, y para ello, el uso de promesas facilita, en buena medida, el control de flujos de datos asíncronos en una aplicación.
 
-Antes de las promesas de JavaScript, las operaciones como las solicitudes de red o la lectura de archivos se manejaban utilizando **callbacks**, lo que podía llevar a un código confuso y anidado (también conocido como «callback hell»). Las **promesas** se diseñaron para resolver precisamente el problema de **asincronía** de una forma mucho más elegante y práctica que por ejemplo, utilizando **funciones callbacks** directamente. 
-
-Como su propio nombre indica, una  **promesa**  es algo que, en principio pensamos que se va a cumplir, pero en el futuro pueden ocurrir varias cosas:
-![enter image description here](https://lenguajejs.com/javascript/asincronia/promesas/promises.png)
-
--   La promesa  **se cumple**  (_promesa resuelta_)
--   La promesa  **no se cumple**  (_promesa rechazada_)
--   La promesa se queda en un  **estado incierto**  indefinidamente (_promesa pendiente_)
-
-Con estas sencillas bases, podemos entender el funcionamiento de una promesa en Javascript. Antes de empezar, también debemos tener claro que existen dos partes importantes de las promesas:  **como consumirlas**  (_utilizar promesas_) y  **como crearlas**  (_preparar una función para que use promesas y se puedan consumir_).
-
-### 7) ¿Qué es una promesa en JS?
-JavaScript es un lenguaje de programación que destaca por su versatilidad y eficacia, lo que se debe en parte a su capacidad de realizar **operaciones asincrónicas**. Al ser «**_single threaded_**» (un solo hilo), **sólo puede ejecutar una acción al mismo tiempo**, y para ello, el uso de promesas facilita, en buena medida, el control de flujos de datos asíncronos en una aplicación.
-
 Antes de las promesas de JavaScript, las operaciones como las solicitudes de red o la lectura de archivos se manejaban utilizando **callbacks**, lo que podía llevar a un código confuso y anidado (también conocido como «callback hell»). Pero ... 
 
 #### ¿Y qué es un callback y qué significa la asincronía de JS?
