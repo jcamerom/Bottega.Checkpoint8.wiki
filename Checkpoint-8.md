@@ -450,11 +450,8 @@ Si la función necesita tener autorreferencia en algún punto (por ejemplo, recu
 
 _Fuentes utilizadas:_  
 [MDN Web Docs](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
-
 [FreeCodeCamp](https://www.freecodecamp.org/espanol/news/cuando-y-por-que-debes-usar-las-funciones-flecha-de-es6-y-cuando-no/)
-
 [Ed Team](https://ed.team/blog/arrow-functions-en-javascript)
-
 [Javascript.info](https://es.javascript.info/constructor-new)
 
 ### 4) ¿Qué es la deconstrucción de variables?
