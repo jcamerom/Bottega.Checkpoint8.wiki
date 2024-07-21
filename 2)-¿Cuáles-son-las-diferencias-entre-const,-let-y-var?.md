@@ -1,4 +1,3 @@
-### 2) ¿Cuáles son las diferencias entre const, let y var?
 Aunque para declarar una variable no sea necesario ninguna palabra previa al nombre de la variable, se recomienda para evitar errores, utilizar estas tres palabras claves: const, let y var.
 Se utilizan por tanto, a la hora de declarar una variable, pero no podemos confundirlo tampoco con una tipificación de variables. En lugar de asignar un tipo de dato a la variable, lo que asignamos son dos cosas básicamente: 
 	- El **alcance** o **scope** de la variable para ser utilizada.
