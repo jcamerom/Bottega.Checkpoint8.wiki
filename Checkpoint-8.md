@@ -450,8 +450,601 @@ Si la función necesita tener autorreferencia en algún punto (por ejemplo, recu
 
 _Fuentes utilizadas:_  
 [MDN Web Docs](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+
 [FreeCodeCamp](https://www.freecodecamp.org/espanol/news/cuando-y-por-que-debes-usar-las-funciones-flecha-de-es6-y-cuando-no/)
+
 [Ed Team](https://ed.team/blog/arrow-functions-en-javascript)
+
 [Javascript.info](https://es.javascript.info/constructor-new)
+
+### 4) ¿Qué es la deconstrucción de variables?
+Existe un concepto en Javascript denominado **desestructuración**. Si no estás familiarizado con esta palabra, puede ser compleja de entender, pero como su propio nombre indica, se trata de desestructurar, es decir, **separar una estructura**, que en Javascript es o un array o un objeto.
+
+#### A ) Desestructuración de arrays
+
+Empecemos por las más sencillas, que son las operaciones de  **desestructuración de arrays**. En los siguientes ejemplos vamos a separar elementos de un array y sacarlo a variables individuales.
+
+#### _a) Destructuración básica_
+```js
+const elements = [5, 2];
+const [first, last] = elements;    
+// first = 5, last = 2
+
+const elements = [5, 4, 3, 2];
+const [first, second] = elements;  
+// first = 5, second = 4, rest = discard
+
+const elements = [5, 4, 3, 2];
+const [first, , third] = elements; 
+// first = 5, third = 3, rest = discard
+
+const elements = [4];
+const [first, second] = elements;  
+// first = 4, second = undefined
+```
+
+En el primer caso, bastante obvio, extraemos el primer y segundo valor del array  `elements`  en una variable denominada  `first`  y otra llamada  `last`.
+
+En el segundo caso, hacemos lo mismo en las variables  `first`  y  `second`, pero como el array tiene más elementos y sólo hemos indicado dos variables (_first y second_), el resto son descartadas.
+
+En el tercer caso pasa muy parecido, excepto que en el segundo parámetro de la parte izquierda, no colocamos ningún elemento, por lo tanto, ese dato se descartará.
+
+En el cuarto caso, nos pasa al contrario, y hay menos elementos que variables, por lo que  `first`  toma el primer (_y único_) elemento y  `second`  se queda sin ningún valor (_obtiene el valor  `undefined`_).
+
+> El truco en estos cuatro casos está en que en la parte derecha utilizamos los  `[]`  para indicar que se trata de un array, pero en la parte izquierda los utilizamos para indicar que hacemos una  **desestructuración**.
+
+#### _b) Intercambio de variables_
+
+Veamos otro ejemplo donde utilizamos la desestructuración. En este caso, haremos un clásico intercambio de variables, donde el valor inicial de  `a`  debe estar en  `b`  y viceversa. Sin utilizar desestructuración, debemos utilizar una  **variable auxiliar**  `aux`  donde guardar uno de los valores temporalmente, mientras hacemos el cambio de variables:
+```js
+// Sin desestructuración
+let a = 10;
+let b = 5;
+
+let aux = a;
+a = b;
+b = aux;
+```
+Sin embargo, si utilizamos desestructuración, este ejemplo es mucho más sencillo:
+```js
+// Con desestructuración
+let a = 10;
+let b = 5;
+
+[a, b] = [b, a];
+```
+Utilizamos la misma estrategia explicada en el apartado anterior, sólo que en este caso los arrays sólo se están utilizando para hacer la operación de una sola vez, lo único que termina existiendo son las variables  `a`  y  `b`.
+
+#### _c) Spread/rest_
+Aunque es una funcionalidad individual, el  **spread**  /  **rest**  se suele utilizar mucho con la desestructuración y resulta un sistema muy cómodo y versátil en Javascript.
+
+Para explicar el  **spread**  vamos a crear una función muy sencilla e ilustrar el ejemplo. Dicha función se llamará  `debug()`  y recibirá un parámetro  `param`, el cuál se imprimirá por consola mediante un  `console.log()`:
+```js
+function debug(param) {
+  console.log(param);
+}
+
+// O lo que es lo mismo:
+const debug = (param) => console.log(param);
+```
+Como ves, muy sencillo. Sin embargo, vamos a hacer un pequeño cambio, primero en el  `param`  que pasamos por parámetro a la función, y luego en otro ejemplo, en el  `param`  que utilizamos en el  `console.log()`, en el cuerpo de la función.
+
+En primer lugar, colocaremos los  `...`  en el  `param`  del  `console.log()`:
+```js
+const debug = (param) => console.log(...param);
+const array = [1, 2, 3, 4, 5];
+debug(array);
+
+// 1 2 3 4 5
+```
+Analicemos lo que ha ocurrido. Le hemos pasado un  **array de 5 elementos**  a la función  `debug()`  la cuál  **ha desestructurado**  el array y lo ha  **expandido**  en elementos individuales.
+
+Sin embargo, veamos en el siguiente ejemplo, como colocamos los  `...`  en los parámetros de la función. Luego, al llamar a la función  `debug()`  le pasamos los 5 datos individuales:
+```js
+const debug = (...param) => console.log(param);
+debug(1, 2, 3, 4, 5);
+
+// [1, 2, 3, 4, 5]
+```
+En este caso, el  `...param`  está  **agrupando**  esas 5 variables en un array.
+
+Si aún no lo vemos claro, repasemos uno de los primeros ejemplos de este artículo. Ahora vamos a hacer una pequeña modificación para utilizar los  `...`  en  **modo rest**  (_agrupación de varios elementos individuales, en un array_):
+
+```js
+const elements = [5, 4, 3, 2];
+const [first, ...rest] = elements;  // first = 5, rest = [4, 3, 2]
+```
+Observa que el primer elemento del array se guarda en la variable  `first`, sin embargo, el resto de valores, se almacena en la variable  `rest`  y se agrupa en un array, de modo que  `rest`  contiene el array  `[4, 3, 2]`.
+
+#### _d) Reestructuración de arrays_
+
+Aprovechando estas características que hemos visto de desestructuración, también podríamos aprovecharlas para  **reestructurar**  un array y  **recrear arrays**. Veámoslo con un ejemplo.
+
+Tenemos un array de 2 elementos  `[3, 4]`  y queremos aprovecharlo para crear un nuevo array del  `1`  al  `5`. Vamos a hacer uso de la desestructuración para reaprovecharlo:
+```js
+const pair = [3, 4];
+
+// Usando desestructuración + spread
+const complete = [1, 2, ...pair, 5];  // [1, 2, 3, 4, 5]
+
+// Sin usar desestructuración
+const complete = [1, 2, pair, 5];     // [1, 2, [3, 4], 5]
+```
+En este caso, tendríamos que  `complete`  es el nuevo array  `[1, 2, 3, 4, 5]`  que buscábamos si usamos la desestructuración, pero ten en cuenta que si no utilizaramos el  `...`  previo al  `pair`, conseguiríamos algo muy diferente:  `[1, 2, [3, 4], 5]`.
+
+#### B ) Desestructuración de objetos
+#### _a) Casos básicos_
+Empecemos por el caso más sencillo. Imaginemos que tenemos una estructura de datos que es un objeto. Utilizando la desestructuración de objetos podemos  **separar**  en variables las propiedades que teníamos en el objeto:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99
+}
+
+const { name, role, life } = user;
+
+console.log(name);
+console.log(role, life);
+```
+
+En este ejemplo, separamos las propiedades  `name`,  `role`  y  `life`  en variables individuales, «sacándolas» de  `user`. Observa también, que en lugar de hacer varios  `console.log()`  como tenemos en las dos últimas líneas, podemos hacer lo siguiente:
+```js
+console.log({ name, role, life });
+```
+En esta línea, «volvemos a estructurar» en un objeto, uniendo las diferentes variables en un objeto a la hora de mostrarlo por consola.
+
+Además, ten en cuenta que también es posible renombrar las propiedades si lo deseamos:
+```js
+const { name, role: type, life } = user;
+
+console.log({ name, type, life });
+```
+Ten en cuenta que, para los casos en los que una de esas propiedades no exista (_o tenga un valor undefined_), también podemos establecerle un valor por defecto como solemos hacer en los parámetros de una función, de la siguiente forma:
+```js
+const { name, role = "normal user", life = 100 } = user;
+
+console.log({ name, role, life });
+```
+Esto hará que, si no existe la propiedad  `role`  en el objeto  `user`, se cree la variable  `role`  con el  `"normal user"`.
+
+####  _b) Reestructurando nuevos objetos_
+Esta característica de  **desestructuración**  podemos aprovecharla a nuestro favor, para reutilizar objetos y  **recrear nuevos objetos**  a partir de otros, basándonos en objetos ya existentes, añadiéndole nuevas propiedades o incluso sobreescribiendo antiguas.
+
+Observa el siguiente ejemplo:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99
+}
+
+const fullUser = {
+  ...user,
+  power: 25,
+  life: 50
+}
+```
+En este ejemplo, creamos un nuevo objeto  `fullUser`  con las mismas propiedades de  `user`, sin embargo, además de poseer las anteriores, añadimos la nueva propiedad  `power`  y sobreescribimos la propiedad  `life`  con el valor  `50`.
+
+> Ten en cuenta que en el caso de hacer  `...user`  al final (_en lugar de al principio_), le estarías dando preferencia a las propiedades de  `user`, que sobreescribirían las propiedades definidas anteriormente en el caso de coincidir.
+
+#### _c) Haciendo copias de objetos_
+Hasta ahora hemos puesto ejemplos muy sencillos, donde siempre entran en juego valores primitivos (_números, strings, booleanos..._), con los que no hay mucho problema porque en Javascript se pasan  **por valor**. Sin embargo, valores más complejos (_no primitivos: objetos, arrays, etc..._) se  **pasan por referencia**.
+
+Vamos a explicar esto partiendo del ejemplo anterior:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99,
+  features: ["learn", "code", "paint"]
+}
+
+const fullUser = {
+  ...user,
+  power: 25,
+  life: 50
+}
+```
+Observa que ahora tenemos en  `user`  una propiedad  `features`  que contiene un array , el cual es un tipo de dato más complejo en Javascript. Ahora fijémonos en el objeto  `fullUser`. Cuando hacemos la desestructuración  `...user`, estamos separando todas las propiedades de  `user`  y añadiéndolas a nuestro  `fullUser`  una por una.
+
+Todas las propiedades originales se pasan por valor (_se copia el valor en el nuevo objeto_), sin embargo, el array es un tipo de dato complejo, y Javascript lo que hace es poner una referencia al valor original. En  **resumen**, los tipos de datos complejos  **no son copias**,  **son referencias**  (_algo así como accesos directos_).
+
+Vamos a verlo en código, partiendo del ejemplo anterior:
+```js
+console.log(user.features);       
+// ["learn", "code", "paint"]
+console.log(fullUser.features);   
+// ["learn", "code", "paint"]
+
+fullUser.features[0] = "program";
+
+console.log(fullUser.features);   
+// ["program", "code", "paint"]
+console.log(user.features);       
+// ["program", "code", "paint"]
+```
+
+Como se puede ver, hemos cambiado el primer elemento del array  `features`  del objeto  `fullUser`, sin embargo, si comprobamos el contenido del objeto  `user`, comprobaremos que también ha cambiado. Esto ocurre porque realmente la propiedad  `features`  del objeto  `fullUser`  es una referencia a la propiedad  `features`  del objeto  `user`, y es realmente la que se está modificando, alterando así ambos objetos.
+
+Para solucionar esto, podemos hacer lo siguiente:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99,
+  features: ["learn", "code", "paint"]
+}
+
+const fullUser = {
+  ...structuredClone(user),
+  power: 25,
+  life: 50
+}
+```
+
+Observa que la diferencia es que, en lugar de hacer el  `...user`, utilizamos la función  `structuredClone()`  a la cuál le pasamos el objeto a copiar. Esta función hará, ahora si, una copia, devolviendo un nuevo objeto,  **y no la referencia**.
+
+Podemos comprobarlo haciendo lo mismo de antes:
+```js
+console.log(user.features);       
+// ["learn", "code", "paint"]
+console.log(fullUser.features);   
+// ["learn", "code", "paint"]
+
+fullUser.features[0] = "program";
+
+console.log(fullUser.features);   // ["program", "code", "paint"]
+console.log(user.features);       // ["learn", "code", "paint"]
+```
+
+Comprueba que, ahora sí, el objeto modificado ha sido  `fullUser`, sin embargo,  `user`  no ha sido alterado.
+
+#### _d) Estructuras anidadas_
+Como ves, esto suele pasar sobre todo cuando tenemos estructuras anidadas. Imaginemos que tenemos el siguiente objeto:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  attributes: {
+    height: 183,
+    favColor: "blueviolet",
+    hairColor: "black"
+  }
+}
+```
+
+Si queremos «sacar» la propiedad  `attributes`  podríamos hacerlo como vimos anteriormente, y al ser propiamente un objeto, lo extraeríamos como tal. Sin embargo, si queremos sacar una de sus propiedades, podemos hacerlo de la siguiente forma:
+```js
+// Extraemos propiedad attributes (objeto con 3 propiedades)
+const { attributes } = user;
+console.log(attributes);
+
+// Extraemos propiedad height (number)
+const { attributes: { height } } = user;
+console.log(height);
+
+// Extraemos propiedad height (number) y la cambiamos por nombre size
+const { attributes: { height: size } } = user;
+console.log(size);
+```
+
+#### _e) Desestructuración (rest)_
+
+Al igual que vimos en el tema de desestructuración con arrays, podemos hacer las operaciones equivalentes con objetos. Por ejemplo, observa como hacemos una operación  **rest**:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99
+}
+
+const { name, ...rest } = user;
+```
+
+En este caso, la propiedad  `name`  la desestructuramos como variable y en el caso de  `rest`  la desestructuramos como un objeto que contiene las propiedades  `role`  y  `life`.
+
+#### _e) Parámetros desestructurados_
+La  **desestructuración de parámetros**  es algo muy interesante a la hora de simplificar código, ya que podemos separar en variables individuales un objeto que en un ámbito específico es muy complejo de utilizar, y sería mucho más sencillo usarlo como variable.
+
+Esto se ve mejor en un ejemplo, partamos del siguiente código:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99
+}
+
+function show(data) {
+  const stars = "⭐".repeat(data.life / 20);
+  return `Nombre: ${data.name} (${data.role}) ${stars}`;
+}
+
+show(user);   // "Nombre: Manz (streamer) ⭐⭐⭐⭐"
+```
+
+El punto clave en este ejemplo es el parámetro  `data`  de la función  `show()`. Localiza donde se define y donde lo utilizamos en el interior de la función  `show`. Ahora, lo que vamos a hacer es desestructurar los parámetros para que sea más fácil de escribir:
+```js
+const user = {
+  name: "Manz",
+  role: "streamer",
+  life: 99
+}
+
+function show({ name, role, life }) {
+  const stars = "⭐".repeat(life / 20);
+  return `Nombre: ${name} (${role}) ${stars}`;
+}
+
+show(user);   // "Nombre: Manz (streamer) ⭐⭐⭐⭐"
+```
+Como ves, en lugar de definir  `data`  en los parámetros, desestructuramos definiendo sólo las propiedades que vamos a utilizar, en este caso todas, por lo que establecemos  `{ name, role, life }`. Luego, en su interior, en lugar de estar indicando el prefijo  `data.`  continuamente, hacemos simplemente referencia a la variable.
+
+Si lo necesitasemos, también podríamos usar  **rest**  en este caso.
+
+> Recuerda que la  **desestructuración**  solo funciona para  **estructuras de datos**. Si tienes un objeto que contiene  **métodos**  o  **elementos del DOM**, por ejemplo, no se copiarán y lanzará una excepción.
+
+_Fuentes utilizadas:_
+[MDN Web Docs](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
+[FreeCodeCamp](https://www.freecodecamp.org/espanol/news/desestructuracion-de-arreglos-y-objetos-en-javascript/)
+[LenguajeJS](https://lenguajejs.com/javascript/objetos/desestructuracion-objetos/)
+
+
+### 5) ¿Qué hace el operador de extensión en JS?
+El **operador spread** que incorpora ECMAScript 6 en JavaScript es un operador que simplifica la recogida de valores en una estructura de datos. Su representa con tres puntos:`...`
+
+> La definición que nos da MDN es: "La sintaxis spread permite que un iterable, como una expresión de matriz o una cadena, se expanda en lugares donde se esperan cero o más argumentos (para llamadas de función) o elementos (para literales de matriz), o que una expresión de objeto se expanda en lugares donde se esperan cero o más pares clave-valor (para literales de objeto)".
+
+Al igual que el operador  _rest_, del que ya hemos hablado, utiliza la misma sintaxis de los tres puntos seguidos. Veamos algunos ejemplos en distintos tipos de casos:
+#### _Copiar una matriz_
+
+Podemos utilizar el operador spread para copiar arrays:  
+
+```js
+let animales = ['perro', 'caballo', 'gato', 'oso', 'jirafa'];
+console.log(animales); 
+// Resultado -> 'perro', 'caballo', 'gato', 'oso', 'jirafa'
+
+let copiaDeAnimales = [...animales];
+console.log(copiaDeAnimales); 
+// Resultado -> 'perro', 'caballo', 'gato', 'oso', 'jirafa'
+```
+
+#### _Copiar una matriz y agregarle elementos_
+
+Podemos hacer copias de arrays y además añadir elementos al array, tanto al principio como al final de éste.  
+```js
+let poblaciones = ['Benicasim', 'Castellón', 'Alcocebre'];
+console.log(poblaciones);
+// Resultado -> ["Benicasim", "Castellón", "Alcocebre"]
+
+let nuevasPoblaciones = ['Oropesa', ...poblaciones];
+console.log(nuevasPoblaciones);
+// Resultado -> ["Oropesa", "Benicasim", "Castellón", "Alcocebre"]
+
+let masPoblacionesNuevas = [...poblaciones, 'Madrid'];
+console.log(masPoblacionesNuevas);
+// Resultado -> ["Benicasim", "Castellón", "Alcocebre", "Madrid"]
+
+```
+
+#### _Concatenar matrices_
+
+De una forma sencilla, podemos concatenar arrays (esto lo vemos en el artículo:  
+```js
+let peces = ['emperador', 'salmón'];
+let insectos = ['hormiga', 'mosquito'];
+console.log([...peces, ...insectos]);
+// Resultado -> ["emperador", "salmón", "hormiga", "mosquito"]
+```
+
+Esto también funciona con matrices de diferentes tipos de datos, por ejemplo:  
+```js
+let numeros = [1, 2, 3];
+let meses = ['enero', 'febrero', 'marzo'];
+console.log([...numeros, ...meses]);
+// Resultado -> [1, 2, 3, "enero", "febrero", "marzo"]
+
+```
+
+#### _Funciones_
+```js
+let algunosNumeros = [12, 56, 88];
+
+const addNumeros = (a, b, c) => {
+    console.log(a + b + c);
+}
+
+addNumeros(...algunosNumeros);
+// Resultado -> 156
+
+```
+
+#### _Copiar objetos_
+```js
+const usuario = {
+    nombre: 'Alex',
+    apellido: 'Tomás',
+    edad: 40
+}
+
+const copiaDeUsuario = {...usuario};
+console.log(copiaDeUsuario);
+// Resultado:
+// Object {
+//   apellido: "Tomás",
+//   edad: 40,
+//   nombre: "Alex"
+// }
+
+```
+
+#### _Concatenar y añadir nuevas propiedades a un objeto_
+
+Tal como se puede hacer con los arrays, pasa con los objetos:  
+```js
+const coche = {
+    marca: 'Peugeot',
+    modelo: '207',
+}
+const caracteristicas = {
+    color: 'Azul',
+    cv: '115',
+}
+
+const automovil = {...coche, ...caracteristicas};
+console.log(automovil);
+// Resultado
+// Object {
+//   color: "Azul",
+//   cv: "115",
+//   marca: "Peugeot",
+//   modelo: "207"
+// }
+
+const extras = {...automovil, 'aacc': true };
+console.log(extras);
+// Resultado
+// Object {
+//   aacc: true,
+//   color: "Azul",
+//   cv: "115",
+//   marca: "Peugeot",
+//   modelo: "207"
+// }
+```
+_Fuentes utilizadas:_
+[MDN Web Docs](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+[Arsys](https://www.arsys.es/blog/operador-propagacion-spread-javascript)
+[Javascript.info](https://es.javascript.info/rest-parameters-spread)
+[Dev.to](https://dev.to/alextomas80/el-operador-spread-en-javascript-12hc)
+
+### 6) ¿Qué es la programación orientada a objetos?
+La **Programación Orientada a Objetos** (_POO, o en inglés OOP_) es un estilo de programación muy utilizado, donde creas y utilizas estructuras de datos de una forma **muy similar a la vida real**, lo que facilita considerablemente la forma de planificar y preparar el código de tus programas o aplicaciones.
+
+Cuando comenzamos a programar, nuestros ejemplos son bastante sencillos y faciles de controlar y modificar. Sin embargo, a medida que tenemos que programar cosas más complejas, todo se vuelve más complicado de organizar. Uno de los problemas más faciles de observar, es que comenzamos a tener una gran cantidad de variables y funciones, que al estar inconexas en nuestro código, es fácil que al seguir añadiendo más variables y funciones, nuestro código se descontrole y se vuelva muy difícil de entender.
+
+Por esa razón, necesitamos una forma de organizar las variables y constantes, las funciones y tenerlo todo bien agrupado, de modo que con el tiempo, sea sencillo de entender, modificar y ampliar. Esa agrupación, en programación, se denomina  **Clase**.
+
+El concepto de  **orientación a objetos**  se ve muy claro cuando tenemos en nuestra mente el concepto de  **Clase**. Todos los elementos relacionados con esa Clase los vamos a incluir en su interior. Por un lado, las variables y constantes que teníamos «sueltas» en nuestro programa, las agruparemos dentro de una clase, donde también incluiremos todas las funciones.
+
+> Las variables y constantes incluidas en una clase se denominan  **propiedades**, y se utilizan para guardar información relacionada (_se suele denominar estado_). Por otro lado, las funciones incluidas en una clase se denominan  **métodos**  y se utilizan para realizar una acción relacionada con la clase.
+
+Piensa, por ejemplo, en el protagonista (_héroe_) de un juego. Tiene una serie de **variables** relacionadas con él (_vidas, fuerza, energía, etc..._), pero también tiene una serie de **funciones** relacionadas con él (_hablar, disparar, curar, etc..._). Todas ellas, las podríamos agrupar en una clase porque tienen relación con ese concepto de **personaje**.
+
+Sin embargo, el concepto de **Clase** es un concepto abstracto. En el juego, por ejemplo, podríamos tener dos héroes que podemos elegir al principio. Ambos héroes tienen los mismos atributos y funciones, pero son dos personajes diferentes. Por esa razón, en la **programación orientada a objetos** se tiene un concepto llamado **Clase** y otro concepto llamado **Objeto**.
+
+El primero de ellos, la **Clase** se refiere al concepto abstracto de personaje, mientras que el segundo de ellos, el **objeto** se refiere a un elemento **particular**. Por ejemplo, la **clase** podría ser `Personaje`, mientras que los **objetos** serían `Mario` y `Luigi`, ya que ambos se basan en un `Personaje`, pero tienen sus detalles particulares (_Mario podría tener más vida, o Luigi más energía, diferentes velocidades, etc..._).
+
+Todo esto puede complicarse bastante, pero una vez sentadas estas bases, ya podemos comenzar a ver un poco de código para entender como funciona la **Programación orientada a objetos** en Javascript.
+
+Se le llama **instanciar una clase**, **crear un objeto** o **crear una instancia** a la acción de crear un nuevo objeto basado en una clase particular. Lo veremos mejor con un ejemplo gráfico:
+
+![Creación de objetos a partir de clases](https://lenguajejs.com/javascript/oop/clases/clases-objetos.png) 
+
+Sin embargo, **JavaScript tiene una POO no basada en clases, sino que es un lenguaje con POO basado en prototipos**.
+
+Según la documentación de Mozilla:
+
+>   
+> "Un  [lenguaje basado en prototipos](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Details_of_the_Object_Model#lenguajes_basados_en_clases_vs._basados_en_prototipos)  toma el concepto de  _objeto prototípico_, un objeto que se utiliza como una plantilla a partir de la cual se obtiene el conjunto inicial de propiedades de un nuevo objeto."
+
+La **Programación basada en prototipos**,​ también llamada **programación basada en instancias** o **classless**, es un estilo de programación orientada a objetos en el cual **los objetos no son creados mediante la instanciación de clases sino mediante la clonación de otros objetos**. De esta forma los objetos ya existentes pueden servir de prototipos para los que el programador necesite crear.
+
+Veámoslo con un ejemplo:
+ ```javascript
+let person = {
+    nombre: "Juan",
+    apellido: "Pérez"
+}
+console.log(person.nombre);
+console.log(person.apellido);
+// Resultado esperado:
+// Juan
+// Pérez
+```
+Ello se debe porque **en JavaScript, a cada objeto se le hereda un prototipo, que es otro objeto de donde toma propiedades y métodos**.  Esto permite a los objetos compartir comportamiento entre sí de manera eficiente, en lugar de tener que definir todas sus propiedades y métodos individualmente.  
+
+Este prototipo por defecto es el objeto `Object.prototype`. En el ejemplo anterior, `person` tiene propiedades (`nombre` y `apellido`), pero no métodos. Si intentamos llamar a un método que no está definido en tu objeto `person`, JavaScript buscará en el objeto `Object.prototype` (u otro prototipo de su cadena de objetos más alta) para ver si lo encuentra allí.
+
+Si desglosamos el objeto _prototype_, nos dará la siguiente imagen:
+![prototype](https://www.freecodecamp.org/espanol/news/content/images/2021/01/obj-prototype.png) 
+
+Verás un conjunto de propiedades en el constructor `Object`. Todas estas propiedades provienen del _prototipo_ `Object` global.
+
+En otras palabras, todos los objetos tienen acceso al prototipo de `Object`. No poseen estas propiedades, pero se les concede acceso a las propiedades del prototipo.
+
+Vamos a ver ahora algunas de las diferencias más importantes entre la POO basada en Clases y la basada en prototipos:
+#### Comparación de los prototipos y modelos de clase
+
+_**Objetos de clases:**_
+-   Una clase definida por su código fuente es estática.
+-   Representa una definición abstracta del objeto.
+-   Cada objeto es una instancia de una clase.
+-   El legado se encuentra en las clases.
+
+_**Objetos prototipos:**_
+
+-   Un prototipo definido en su código fuente es mutable.
+-   Es en sí mismo un objeto, así como otros.
+-   Tiene una existencia física en la memoria.
+-   Puede ser modificado y llamado.
+-   Debe ser nombrado.
+-   Un prototipo puede ser visto como un modelo ejemplar de una familia objeto.
+-   Un objeto hereda propiedades (valores y métodos) de su prototipo.
+
+#### La herencia en el Javascript moderno
+Finalmente, JavaScript introdujo la palabra clave  `class`  en ECMAScript 2015. Hace que JavaScript parezca un lenguaje POO. Pero solo es azúcar sintáctico sobre la técnica de creación de prototipos existente. Continúa con la creación de prototipos en segundo plano, pero hace que el cuerpo exterior parezca POO. Ahora veremos cómo es posible.
+
+El siguiente ejemplo es un uso general de una  `class`  en JavaScript:
+
+```javascript
+class Animales {
+    constructor(nombre, especie) {
+        this.nombre = nombre;
+        this.especie = especie;
+    }
+    canta() {
+        return `${this.nombre} puede cantar`;
+    }
+    baila() {
+        return `${this.nombre} puede bailar`;
+    }
+}
+
+let lobo = new Animales("Bongo", "Peludo");
+console.log(lobo);
+```
+
+Este es el resultado en consola:
+
+![class-Animales](https://www.freecodecamp.org/espanol/news/content/images/2021/01/class-Animales.png)
+
+
+El  **`<prototype>`** hace referencia al prototipo de  `Animales`  (que a su vez hace referencia al prototipo de  `Object`).
+
+A partir de esto, podemos ver que el constructor define las características principales, mientras que todo lo que está fuera del constructor (`canta()`  y  `baila()`) son las características adicionales.
+
+_Fuentes utilizadas_:
+[FreeCodeCamp](https://www.freecodecamp.org/espanol/news/programacion-orientada-a-objectos-en-javascript-explicado-con-ejemplos/)
+[Wikipedia](https://es.wikipedia.org/wiki/Programaci%C3%B3n_basada_en_prototipos)
+[Platzi](https://platzi.com/tutoriales/2332-javascript-poo/21297-programacion-orientada-a-objetos-en-javascript-3/)
+[MDN Web Docs](https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects/Object_prototypes)
+
+
+### 7) ¿Qué es una promesa en JS?
+JavaScript es un lenguaje de programación que destaca por su versatilidad y eficacia, lo que se debe en parte a su capacidad de realizar **operaciones asincrónicas**. Al ser «**_single threaded_**» (un solo hilo), **sólo puede ejecutar una acción al mismo tiempo**, y para ello, el uso de promesas facilita, en buena medida, el control de flujos de datos asíncronos en una aplicación.
+
+Antes de las promesas de JavaScript, las operaciones como las solicitudes de red o la lectura de archivos se manejaban utilizando **callbacks**, lo que podía llevar a un código confuso y anidado (también conocido como «callback hell»). Las **promesas** se diseñaron para resolver precisamente el problema de **asincronía** de una forma mucho más elegante y práctica que por ejemplo, utilizando **funciones callbacks** directamente. 
+
+Como su propio nombre indica, una  **promesa**  es algo que, en principio pensamos que se va a cumplir, pero en el futuro pueden ocurrir varias cosas:
+![enter image description here](https://lenguajejs.com/javascript/asincronia/promesas/promises.png)
+
+-   La promesa  **se cumple**  (_promesa resuelta_)
+-   La promesa  **no se cumple**  (_promesa rechazada_)
+-   La promesa se queda en un  **estado incierto**  indefinidamente (_promesa pendiente_)
+
+Con estas sencillas bases, podemos entender el funcionamiento de una promesa en Javascript. Antes de empezar, también debemos tener claro que existen dos partes importantes de las promesas:  **como consumirlas**  (_utilizar promesas_) y  **como crearlas**  (_preparar una función para que use promesas y se puedan consumir_).
 
 
